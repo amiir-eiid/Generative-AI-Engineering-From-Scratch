@@ -411,4 +411,4 @@ class AttentionEngine(nn.Module):
         if return_weights:
             return output, weights
 
-        return output
+        return output    

@@ -23,7 +23,7 @@ I built **Tiny GPT** to explore that question from an engineering perspective â€
 
 Rather than wrapping a pretrained model or relying on a high-level Transformer implementation, this project builds the core architecture and generation pipeline directly using PyTorch primitives. It also investigates a practical optimization: avoiding unnecessary vocabulary projections when generation only needs the most recent token's logits.
 
-| **5.31M** | **4** | **35.2%** | **256Ã—** |
+| **5.31M** | **4** | **35.2%** | **256** |
 | :---: | :---: | :---: | :---: |
 | Trainable parameters | Decoder blocks | Lower median forward latency* | Smaller returned logits tensor* |
 

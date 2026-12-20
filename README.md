@@ -15,7 +15,7 @@
 
 ## The roadmap
 
-I'm [Amir Mansour](https://github.com/amir-4). After studying data analysis, machine learning, deep learning and NLP, I wanted to understand the whole process behind a generative AI system. **How does a model learn to generate text? What does it take to turn that model into a service people can rely on?**
+I'm [Amir Eid](https://github.com/amir-4). After studying data analysis, machine learning, deep learning and NLP, I wanted to understand the whole process behind a generative AI system. **How does a model learn to generate text? What does it take to turn that model into a service people can rely on?**
 
 This repository follows my progress from the first Python implementation to a deployed application. Each week pairs a set of concepts with something I can build and test.
 

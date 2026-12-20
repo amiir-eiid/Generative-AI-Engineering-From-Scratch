@@ -1,464 +1,145 @@
-# Generative AI From Scratch 🚀
+<h1 align="center">Generative AI from Scratch</h1>
 
-> Don't just use AI. Understand it, build it, and make it better.
+<p align="center">
+  <strong>From classifying Arabic reviews to building my own language model in PyTorch.</strong>
+</p>
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)
-![Generative AI](https://img.shields.io/badge/Generative%20AI-8B5CF6?style=flat-square)
-![Status](https://img.shields.io/badge/Status-Actively%20Learning-2EA44F?style=flat-square)
+<p align="center">
+  <img alt="Python" src="https://img.shields.io/badge/Python-306998?style=flat-square&amp;logo=python&amp;logoColor=white">
+  <img alt="NumPy" src="https://img.shields.io/badge/NumPy-013243?style=flat-square&amp;logo=numpy&amp;logoColor=white">
+  <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&amp;logo=pytorch&amp;logoColor=white">
+  <img alt="Jupyter" src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&amp;logo=jupyter&amp;logoColor=white">
+</p>
 
-## 👋 What's This Repository About?
+<p align="center">
+  <a href="#where-i-started">My story</a> &nbsp;·&nbsp;
+  <a href="#projects-so-far">Explore the code</a> &nbsp;·&nbsp;
+  <a href="#inside-attention">Inside attention</a> &nbsp;·&nbsp;
+  <a href="#the-road-ahead">Roadmap</a>
+</p>
 
-I've always been curious about what happens behind the scenes when an AI model generates text, understands a question, or creates something entirely new.
+## Where I started
 
-Using a pre-trained model is exciting, but understanding how it actually works is what interests me most.
+Take a review like **«الفندق كان ممتاز»** (*The hotel was excellent*). In my first Arabic NLP project, I wanted a model to classify reviews like this as positive or negative.
 
-After building a foundation in Data Analysis, Machine Learning, Deep Learning, and Natural Language Processing, I decided to take the next step and dive deeper into Generative AI.
+Then I started wondering what would happen if I stopped at **«الفندق كان…»** (*The hotel was…*). **How would a model decide what to write next?**
 
-This repository is where I put that curiosity into practice.
+I'm [Amir Mansour](https://github.com/amir-4). I started with data analysis, then studied machine learning, deep learning and NLP. While working with **105,698 Arabic hotel reviews**, I found identical text with opposite sentiment labels because the ratings differed. I learned to look at the examples behind the numbers.
 
-It's a collection of implementations, experiments, mathematical concepts, practical projects, and lessons learned while exploring Generative AI starting with simple language models and gradually working toward more advanced, real-world AI systems.
+> **From five sentences to four decoder blocks.** I started by counting words. Now I'm working on [Tiny GPT](#where-i-am-now). This is where I document each step, from the notebooks where I work out an idea to the code and tests I use to check it.
 
-Some experiments will work. Others won't. Both are worth documenting.
+## Projects so far
 
-The goal isn't just to make things work. It's to understand why they work, why they sometimes fail, and how to make them better.
+In my [first notebook](01-language-modeling/Bigram-Text-Generator.ipynb), `AI` and `Python` were equally likely after `love`. Give the model one more word of context, `I love`, and `AI` wins with **two out of three** examples. I could check the counts by hand. My next question was whether a neural network could learn the same pattern.
 
----
+| Stage | What I wanted to figure out | What I built |
+| :--- | :--- | :--- |
+| **01 · Language modeling** | What changes when the model sees more context? | [N-grams and a neural bigram model](01-language-modeling/Bigram-Text-Generator.ipynb) |
+| **02 · Tokenization** | Can I turn mixed Arabic and English into IDs and recover every character? | [Byte-level BPE tokenizer](02-transformer/ByteBPE-Building-a-Tokenizer-from-Scratch/Notebook.ipynb) and [saved merge rules](02-transformer/ByteBPE-Building-a-Tokenizer-from-Scratch/tokenizer.json) |
+| **02 · Embeddings** | How can the model represent both a word and its position? | [Skip-gram embeddings](02-transformer/Embeddings%20%26%20positional_encoding/Trainable_Embeddings.ipynb), [sinusoidal positions and RoPE](02-transformer/Embeddings%20%26%20positional_encoding/Positional_Encoding_and_RoPE.ipynb) |
+| **03 · Attention** | How do I let each token use its history without seeing the future? | Multi-head attention in [NumPy](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/attention_engine/numpy_engine.py) and [PyTorch](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/attention_engine/torch_engine.py) |
+| **03 · Decoder blocks** | How do I combine attention and a feed-forward layer? | [Decoder prototype](02-transformer/Decoder%20blocks%20and%20normalization/Transformer%20Decoder%20Engine/model.py) with residual connections, RMSNorm and SwiGLU · [Architecture diagram](02-transformer/Decoder%20blocks%20and%20normalization/Decoder%20Digram.png) |
+| **04 · Text generation** | How do I pick the next token and know when to stop? | [LM head](02-transformer/Logits%2C%20Stoftmax%20%26%20Decoding/LM_Head.ipynb) and [generation loop](02-transformer/Logits%2C%20Stoftmax%20%26%20Decoding/Text%20Generation%20Engine%20From%20Scratch/generation.py) with temperature, top-k and top-p sampling |
 
-## 🎯 What I'm Working Toward
+I tested the tokenizer on **«أنا بحب Generative AI 🚀»**. It took 20 token IDs to represent the sentence. Decoding them gave me the original Arabic, English, spaces and emoji back exactly.
 
-Through this repository, I want to:
+[Browse the language models](01-language-modeling) · [Browse the Transformer components](02-transformer)
 
-- Build a solid understanding of the mathematics behind Generative AI.
-- Implement fundamental algorithms and architectures from scratch.
-- Understand how Transformers and Large Language Models actually work.
-- Explore different approaches instead of blindly following tutorials.
-- Run experiments, compare results, and learn from mistakes.
-- Build practical AI applications that solve meaningful problems.
-- Develop the engineering skills needed to take an AI system from an idea to production.
+## Inside attention
 
-Ultimately, I want to become an AI Engineer who understands both the science behind the models and the engineering required to build useful systems with them.
+Here are two heads from my [attention experiment](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch). Each row shows where one token looks. Darker blue means a higher attention weight.
 
----
+<p align="center">
+  <img src="02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/Images/Attention_Head%201.png" width="48%" alt="Attention head 1. Row 8 puts most of its weight on position 7. Positions above the diagonal are masked.">
+  <img src="02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/Images/Attention_Head%204.png" width="48%" alt="Attention head 4. Row 8 puts nearly all its weight on position 7. Earlier rows give no weight to future tokens.">
+</p>
 
-## 🗺️ The Roadmap
+**Look at the red squares.** Both heads focus on position 7 when processing position 8. Head 4 concentrates more of its weight there. The blank triangle above the diagonal shows where the causal mask blocks access to future tokens.
 
-I'm approaching Generative AI one building block at a time. Each stage builds on what came before it.
+To check for leaks, my [gradient test](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/Tests/test_gradients.py) computes a loss from just the first three outputs. The gradients for all later inputs should be zero.
 
-| Phase | What I'll Explore | Progress |
-|---|---|---|
-| 01 | Generative AI Foundations & Language Modeling | 🔴 Done |
-| 02 | Tokenization & Embeddings | 🟡 In Progress |
-| 03 | Attention & Transformer Architecture | ⚪ Planned |
-| 04 | Large Language Models & GPT | ⚪ Planned |
-| 05 | Prompt Engineering & LLM APIs | ⚪ Planned |
-| 06 | Vector Databases & Semantic Search | ⚪ Planned |
-| 07 | Retrieval-Augmented Generation (RAG) | ⚪ Planned |
-| 08 | LLM Evaluation & Guardrails | ⚪ Planned |
-| 09 | Fine-Tuning & Model Adaptation | ⚪ Planned |
-| 10 | Inference & Model Optimization | ⚪ Planned |
-| 11 | Diffusion Models & Multimodal AI | ⚪ Planned |
-| 12 | Deployment & LLMOps | ⚪ Planned |
-| 13 | Agentic AI | ⚪ Planned |
-| 14 | AI System Design | ⚪ Planned |
+<details>
+<summary><strong>Compare the implementations and see the timings</strong></summary>
 
-**Progress:** 🟢 Completed · 🟡 In Progress · ⚪ Planned
+I [copy the same weights](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/Tests/test_equivalence.py) into both engines and compare the outputs with and without padding, causal masking and rotary positions. I also check my PyTorch implementation against PyTorch's built-in scaled dot-product attention (SDPA).
 
-This roadmap isn't set in stone. It will evolve as I learn, experiment, and discover new areas worth exploring.
+| Input length | Manual attention | PyTorch SDPA |
+| ---: | ---: | ---: |
+| 64 tokens | 0.858 ms | 0.591 ms |
+| 1,024 tokens | 2.696 ms | 0.879 ms |
 
----
+These are median times from one run with a batch of one, eight heads and a model width of 256. I used five warm-up calls and timed 20 calls per setting. At 1,024 tokens the manual version took about three times as long on this setup.
 
-## 🧠 What You'll Find Here
+[Benchmark script](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/experiments/benchmark.py) · [All five sequence lengths](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/attention_benchmark.csv)
 
-### 01. Language Modeling & Generative AI Foundations
+</details>
 
-Everything starts with a simple question: how does a machine learn to predict what comes next?
+## From scores to sentences
 
-- Probability and conditional probability
-- Autoregressive language modeling
-- Count-based Bigram and N-gram models
-- Neural language models
-- Logits, Softmax, and Cross-Entropy Loss
-- Sampling and text generation
-- Temperature, Top-k, and Top-p
-- Perplexity and model evaluation
+What happens when one prompt finishes before the other? I wrote a [test with fixed predictions](02-transformer/Logits%2C%20Stoftmax%20%26%20Decoding/Text%20Generation%20Engine%20From%20Scratch/test_generation.py) so I could work out the expected result on paper.
 
-### 02. Tokenization & Embeddings
+| Prompt | Step 1 | Step 2 | Step 3 |
+| :--- | :--- | :--- | :--- |
+| I drink | water | `<EOS>` | `<PAD>` |
+| I study | machine | learning | `<EOS>` |
 
-How do we turn human language into something a neural network can understand?
+The first sequence ends a step early. On the last call, the model only processes the second sequence. The padding token keeps the returned rows the same length.
 
-- Character, word, and subword tokenization
-- Byte Pair Encoding (BPE)
-- Token representations
-- Embedding layers
-- Semantic representations
-- Positional information
+<details>
+<summary><strong>Run the generation tests</strong></summary>
 
-### 03. Attention & Transformers
+With Python and PyTorch installed, run these commands from the repository root.
 
-What makes Transformers so powerful, and why did attention change the way we build language models?
-
-- Self-Attention
-- Query, Key, and Value
-- Scaled Dot-Product Attention
-- Multi-Head Attention
-- Causal masking
-- Positional encoding
-- Residual connections
-- Layer normalization
-- Transformer blocks
-
-### 04. Large Language Models
-
-Moving from individual building blocks to complete language models.
-
-- GPT and decoder-only architectures
-- Next-token prediction
-- Pre-training objectives
-- Training and validation pipelines
-- Context windows
-- Model checkpointing
-- Text generation
-- Decoding strategies
-
-### 05. Prompt Engineering & LLM Applications
-
-Understanding how to communicate effectively with language models and integrate them into real applications.
-
-- Zero-shot and few-shot prompting
-- Prompt design and experimentation
-- Context engineering
-- Structured outputs
-- LLM APIs
-- Function calling
-- Token usage and cost analysis
-
-### 06. Embeddings & Vector Search
-
-Going beyond keyword matching to retrieve information based on meaning.
-
-- Embedding models
-- Cosine similarity
-- Semantic search
-- Vector indexing
-- Vector databases
-- Document chunking
-- Information retrieval
-
-### 07. Retrieval-Augmented Generation (RAG)
-
-How can we help language models answer questions using external knowledge instead of relying only on what they learned during training?
-
-- Document ingestion
-- Chunking strategies
-- Embedding pipelines
-- Dense and sparse retrieval
-- Hybrid search
-- Reranking
-- Context augmentation
-- Grounded answer generation
-
-### 08. Evaluation & Guardrails
-
-Getting an AI system to produce an answer is one thing. Knowing whether that answer is actually good is another.
-
-- Model benchmarking
-- Retrieval evaluation
-- Faithfulness and groundedness
-- Answer relevance
-- Hallucination analysis
-- LLM-as-a-Judge
-- Prompt injection awareness
-- Safety and output validation
-
-### 09. Fine-Tuning
-
-Adapting existing models to perform better on specific tasks and domains.
-
-- Supervised Fine-Tuning (SFT)
-- Instruction tuning
-- Parameter-Efficient Fine-Tuning (PEFT)
-- LoRA and QLoRA
-- Dataset preparation
-- Model alignment fundamentals
-- Baseline vs. fine-tuned model comparisons
-
-### 10. Inference & Optimization
-
-Building a model is only part of the challenge. Making it faster, cheaper, and more efficient matters just as much.
-
-- Quantization
-- KV Cache
-- Batch inference
-- Memory optimization
-- Latency and throughput
-- Computational trade-offs
-- Performance benchmarking
-
-### 11. Diffusion Models & Multimodal AI
-
-Exploring generative models beyond text.
-
-- Diffusion fundamentals
-- Noise prediction and denoising
-- Image generation
-- Latent diffusion
-- Vision-Language Models
-- Multimodal embeddings
-- Multimodal applications
-
-### 12. Deployment & LLMOps
-
-Taking AI applications beyond the notebook.
-
-- REST APIs
-- Model serving
-- Docker
-- Experiment tracking
-- Logging and monitoring
-- Caching
-- Testing and reliability
-- Deployment strategies
-- Cost optimization
-
-### 13. Agentic AI
-
-Exploring AI systems that can do more than generate responses.
-
-- AI agents
-- Tool calling
-- Planning and reasoning
-- Agent workflows
-- Memory and state management
-- Human-in-the-loop
-- Multi-agent systems
-- Agent evaluation
-
-### 14. AI System Design
-
-Bringing everything together to build reliable, maintainable, and scalable AI systems.
-
-- End-to-end architecture
-- System reliability
-- Scalability
-- Security and privacy
-- Component selection
-- Engineering trade-offs
-- Production design patterns
-
----
-
-## 🛠️ Projects & Experiments
-
-Learning something is great. Building it yourself is even better.
-
-Here's a growing collection of the practical implementations and experiments I plan to work on throughout this journey.
-
-| Project | What It Explores | Status |
-|---|---|---|
-| Count-Based Bigram Model | Statistical language modeling | 🟡 In Progress |
-| Neural Bigram Model | Neural language modeling | 🟡 In Progress |
-| Text Generation & Sampling | Autoregressive generation | 🟡 In Progress |
-| Language Model Evaluation | Loss and perplexity | 🟡 In Progress |
-| Custom BPE Tokenizer | Subword tokenization | ⚪ Planned |
-| Self-Attention from Scratch | Attention mechanisms | ⚪ Planned |
-| Multi-Head Attention | Parallel attention heads | ⚪ Planned |
-| Transformer from Scratch | Transformer architecture | ⚪ Planned |
-| Mini GPT | Language model training | ⚪ Planned |
-| Semantic Search Engine | Embeddings and vector search | ⚪ Planned |
-| Document Q&A System | Retrieval-Augmented Generation | ⚪ Planned |
-| LLM Evaluation Framework | Benchmarking and error analysis | ⚪ Planned |
-| Custom Fine-Tuned LLM | LoRA and PEFT | ⚪ Planned |
-| LLM Inference Benchmark | Performance optimization | ⚪ Planned |
-| Multimodal AI Application | Text and vision | ⚪ Planned |
-| Tool-Calling AI Agent | Agentic AI workflows | ⚪ Planned |
-
-More projects will be added as the repository grows.
-
----
-
-## 🏗️ Bigger Projects
-
-Not every project belongs in a single repository.
-
-This space is mainly for learning, experimenting, implementing core concepts, and developing foundational skills.
-
-Larger projects that bring multiple concepts together will have their own dedicated repositories, with more detailed documentation, architecture, evaluation, and deployment instructions where applicable.
-
-Some of the standalone projects I'm looking forward to building:
-
-- **GPT from Scratch** — Building and training a GPT-style language model.
-- **End-to-End RAG System** — Building a knowledge-grounded AI application.
-- **LLM Fine-Tuning Project** — Adapting a language model to a specific domain.
-- **Multimodal AI System** — Working with multiple types of data.
-- **Agentic AI System** — Building intelligent, tool-using AI workflows.
-- **Production AI Application** — Bringing an AI system from experimentation to deployment.
-
-I'll link each project here once it's ready to share.
-
----
-
-## 📂 Repository Structure
-
-I'm organizing the repository by concepts rather than learning days, making it easier to navigate and revisit specific topics.
-
-The planned structure looks like this:
-
-```text
-generative-ai-from-scratch/
-│
-├── 01-language-modeling/
-├── 02-tokenization-and-embeddings/
-├── 03-attention-and-transformers/
-├── 04-large-language-models/
-├── 05-prompt-engineering/
-├── 06-vector-search/
-├── 07-rag/
-├── 08-evaluation-and-guardrails/
-├── 09-fine-tuning/
-├── 10-inference-and-optimization/
-├── 11-multimodal-ai/
-├── 12-deployment-and-llmops/
-├── 13-agentic-ai/
-├── 14-ai-system-design/
-│
-├── assets/
-├── requirements.txt
-├── .gitignore
-└── README.md
+```sh
+cd "02-transformer/Logits, Stoftmax & Decoding/Text Generation Engine From Scratch"
+python -m unittest -v test_generation
 ```
 
-Depending on the topic, each folder may include notebooks, Python scripts, mathematical explanations, visualizations, experiments, and evaluation results.
+The tests use a small deterministic model and require no downloaded weights. They also cover context limits, sampling with a fixed seed and invalid inputs.
+
+</details>
+
+### Where I am now
+
+I'm testing a separate prototype called **Tiny GPT**. During generation, I need the next token. Why compute vocabulary scores for every position when I only use the last one?
+
+On this **5.31M-parameter** model, scoring only the last position brought median forward time from **104.0 ms to 67.4 ms** in one CPU benchmark. I timed 20 calls per version with one CPU thread and two 256-token inputs. I used random weights and synthetic token IDs. Training and evaluation on real text are still ahead.
+
+## The road ahead
+
+To picture where this could lead, go back to those Arabic reviews. If someone asks **«الناس كانت بتشتكي من إيه في الفندق ده؟»** (*What were guests complaining about at this hotel?*), could I answer in Arabic and point to the reviews behind each claim?
+
+Here are the remaining stages of my roadmap, with one possible experiment for each.
+
+| Stage | Topic | What I want to try |
+| :--- | :--- | :--- |
+| **05** | Prompt engineering and LLM APIs | Extract complaints and supporting quotes as structured data. |
+| **06** | Vector databases and semantic search | Find reviews that describe the same problem in different words. |
+| **07** | Retrieval-augmented generation | Answer questions using retrieved reviews and cite the evidence. |
+| **08** | Evaluation and guardrails | Check each citation and test what happens when evidence is missing. |
+| **09** | Fine-tuning and model adaptation | Compare a LoRA adapter with a prompted baseline on Arabic examples. |
+| **10** | Inference and optimization | Measure how caching and quantization affect latency and memory. |
+| **11** | Diffusion and multimodal AI | Explore image denoising, then compare image and text representations. |
+| **12** | Deployment and LLMOps | Serve a model through an API and monitor errors, cost and latency. |
+| **13** | Agentic AI | Give an assistant search tools and test when it chooses to use them. |
+| **14** | AI system design | Design for privacy, reliability and growth as the collection expands. |
+
+I'll keep the notebooks, experiments and tests here and link larger standalone projects as I publish them.
+
+<details>
+<summary><strong>Courses, papers and documentation I use</strong></summary>
+
+- **Foundations** · [Neural Networks from Zero to Hero](https://karpathy.ai/zero-to-hero.html) · [Stanford CS224N](https://web.stanford.edu/class/cs224n/) · [Hugging Face LLM Course](https://huggingface.co/learn/llm-course)
+- **Transformers** · [Attention Is All You Need](https://arxiv.org/abs/1706.03762) · [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/) · [PyTorch documentation](https://pytorch.org/docs/stable/index.html)
+- **Retrieval and adaptation** · [The original RAG paper](https://arxiv.org/abs/2005.11401) · [LoRA](https://arxiv.org/abs/2106.09685)
+- **Building applications** · [Full Stack Deep Learning](https://fullstackdeeplearning.com/) · [OpenAI documentation](https://platform.openai.com/docs/)
+
+</details>
 
 ---
 
-## ⚙️ Tools & Technologies
-
-These are some of the tools I'll be working with throughout the roadmap. The stack will grow alongside the projects rather than using every framework for the sake of it.
-
-| Category | Tools |
-|---|---|
-| Programming | Python |
-| Deep Learning | PyTorch |
-| Numerical Computing | NumPy, Pandas |
-| Visualization | Matplotlib, Seaborn |
-| Language Models | Hugging Face Transformers, Tokenizers |
-| LLM APIs | OpenAI API |
-| Vector Search | FAISS, ChromaDB |
-| LLM Applications | LangChain |
-| Fine-Tuning | PEFT, TRL |
-| Agentic AI | LangGraph |
-| Backend Development | FastAPI |
-| Deployment | Docker |
-| Experiment Tracking | MLflow, Weights & Biases |
-| Development | Jupyter Notebook, VS Code |
-| Version Control | Git, GitHub |
-
----
-
-## 🔬 How I Approach Each Project
-
-I don't want to simply copy an implementation, get an output, and move on to the next topic.
-
-Instead, I try to follow a process that helps me actually understand what I'm building.
-
-```text
-Understand the problem
-        ↓
-Explore the theory and mathematics
-        ↓
-Build a simple implementation
-        ↓
-Experiment with different approaches
-        ↓
-Evaluate the results
-        ↓
-Understand what went wrong
-        ↓
-Improve and document
-```
-
-Whenever possible, I try to answer a few questions:
-
-- Why does this approach work?
-- What problem is it trying to solve?
-- What happens if I change something?
-- Where does it perform poorly?
-- What are the trade-offs?
-- How would I use it in a real-world application?
-
-For me, these questions are just as valuable as the final implementation.
-
----
-
-## 📊 Measuring What Works
-
-A model generating an impressive-looking answer doesn't necessarily mean it's performing well.
-
-That's why evaluation will be an important part of this repository.
-
-| Area | Evaluation Approach |
-|---|---|
-| Language Models | Cross-Entropy Loss, Perplexity |
-| Information Retrieval | Precision@K, Recall@K, MRR, NDCG |
-| Text Generation | Coherence, Relevance, Task-Specific Metrics |
-| RAG Systems | Faithfulness, Answer Relevance, Context Recall |
-| Fine-Tuning | Validation Loss, Baseline Comparison |
-| Model Inference | Latency, Throughput, Memory Usage |
-| AI Agents | Task Success Rate, Tool Accuracy, Cost |
-
-I'll also document unsuccessful experiments, unexpected results, and limitations whenever they're worth learning from.
-
----
-
-
-## 📚 Resources I'm Learning From
-
-A lot of this journey is inspired by researchers, engineers, educators, and the open-source AI community who make complex ideas more accessible.
-
-Some valuable resources include:
-
-- [Andrej Karpathy — Neural Networks: Zero to Hero](https://karpathy.ai/zero-to-hero.html)
-- [Attention Is All You Need](https://arxiv.org/abs/1706.03762)
-- [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)
-- [Hugging Face LLM Course](https://huggingface.co/learn/llm-course)
-- [Stanford CS224N](https://web.stanford.edu/class/cs224n/)
-- [PyTorch Documentation](https://pytorch.org/docs/stable/index.html)
-- [Full Stack Deep Learning](https://fullstackdeeplearning.com/)
-- [OpenAI Documentation](https://platform.openai.com/docs/)
-- [Retrieval-Augmented Generation Paper](https://arxiv.org/abs/2005.11401)
-- [LoRA Paper](https://arxiv.org/abs/2106.09685)
-
-I'll continue adding useful papers, documentation, and learning materials along the way.
-
----
-
-## 🌱 A Work in Progress
-
-This isn't a finished collection of AI projects, and it isn't meant to be.
-
-It's a living record of my progress, curiosity, experiments, mistakes, and improvements as I work toward becoming a better AI Engineer.
-
-Some implementations will be simple. Others will become increasingly complex. As my understanding grows, so will the quality of the projects in this repository.
-
-If you find something interesting, useful, or worth improving, feel free to open an issue or share your feedback.
-
-There's always something new to learn.
-
----
-
-## 👨‍💻 About Me
-
-**Amir Mansour**
-
-I'm an aspiring AI Engineer with a background in Data Analysis, Machine Learning, Deep Learning, and Natural Language Processing, currently diving deeper into Generative AI.
-
-I'm particularly interested in understanding how intelligent systems work beneath the surface and turning that understanding into practical applications.
-
-I enjoy breaking down complex ideas, experimenting with different approaches, and building things from the ground up.
-
-For me, the most rewarding part of AI isn't just seeing a model work — it's finally understanding what makes it work.
-
----
-
-**Stay curious. Build things. Break things. Learn from them. Repeat.**
+<p align="center">
+  <a href="https://github.com/amir-4">Amir Mansour</a> &nbsp;·&nbsp;
+  <a href="https://github.com/amir-4/generative-ai-from-scratch/issues">Questions and feedback</a> &nbsp;·&nbsp;
+  <a href="#where-i-started">Back to the story</a>
+</p>

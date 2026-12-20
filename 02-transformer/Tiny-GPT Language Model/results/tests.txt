@@ -1,0 +1,23 @@
+test_batch (tests.test_generation.Tests.test_batch) ... ok
+test_combined (tests.test_generation.Tests.test_combined) ... ok
+test_crossing (tests.test_generation.Tests.test_crossing) ... ok
+test_invalid (tests.test_generation.Tests.test_invalid) ... ok
+test_limit (tests.test_generation.Tests.test_limit) ... ok
+test_seed (tests.test_generation.Tests.test_seed) ... ok
+test_zero (tests.test_generation.Tests.test_zero) ... ok
+test_causal (tests.test_gpt.Checks.test_causal) ... ok
+test_count (tests.test_gpt.Checks.test_count) ... ok
+test_cuda (tests.test_gpt.Checks.test_cuda) ... skipped 'CUDA unavailable'
+test_forward (tests.test_gpt.Checks.test_forward) ... ok
+test_generation (tests.test_gpt.Checks.test_generation) ... ok
+test_grad (tests.test_gpt.Checks.test_grad) ... ok
+test_init (tests.test_gpt.Checks.test_init) ... ok
+test_limits (tests.test_gpt.Checks.test_limits) ... ok
+test_reload (tests.test_gpt.Checks.test_reload) ... ok
+test_sdpa (tests.test_gpt.Checks.test_sdpa) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.858s
+
+OK (skipped=1)
+prefix and suffix max differences 0.0 1.4930928945541382

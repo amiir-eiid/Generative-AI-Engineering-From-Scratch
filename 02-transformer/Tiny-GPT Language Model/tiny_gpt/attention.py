@@ -4,7 +4,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
-from config import GPTConfig
+from .config import GPTConfig
 
 
 class CausalSelfAttention(nn.Module):
@@ -25,7 +25,11 @@ class CausalSelfAttention(nn.Module):
         )
 
         # Output Projection
-        self.out_proj = nn.Linear(config.d_model, config.d_model,bias=True)
+        self.out_proj = nn.Linear(
+            config.d_model,
+            config.d_model,
+            bias=config.bias
+        )
 
         # Dropout
         self.attn_dropout = nn.Dropout(config.dropout)  # with the weights inside before softmax

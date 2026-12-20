@@ -3,10 +3,9 @@ import torch.nn as nn
 
 import math
 
-from config import GPTConfig
-from embeddings import InputEmbedding
-from block import DecoderBlock
-
+from .config import GPTConfig
+from .embeddings import InputEmbedding
+from .block import DecoderBlock
 
 # Will build GPT Model Class
 

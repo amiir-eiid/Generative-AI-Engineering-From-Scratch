@@ -1,9 +1,9 @@
 import torch
 import torch.nn as nn
 
-from config import GPTConfig
-from attention import CausalSelfAttention
-from feedforward import FeedForward
+from .config import GPTConfig
+from .attention import CausalSelfAttention
+from .feedforward import FeedForward
 
 class DecoderBlock(nn.Module):
 

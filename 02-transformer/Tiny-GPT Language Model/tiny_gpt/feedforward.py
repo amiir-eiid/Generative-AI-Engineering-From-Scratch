@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 
-from config import GPTConfig
+from .config import GPTConfig
 
 class FeedForward(nn.Module):
 

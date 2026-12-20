@@ -1,130 +1,96 @@
 <h1 align="center">Generative AI from Scratch</h1>
 
 <p align="center">
-  <strong>From classifying Arabic reviews to building my own language model in PyTorch.</strong>
+  <strong>My 16-week roadmap for learning generative AI engineering</strong><br>
+  From predicting the next token to deploying and evaluating AI systems.
 </p>
 
 <p align="center">
+  <img alt="112-day roadmap" src="https://img.shields.io/badge/Roadmap-112_days-2563EB?style=flat-square">
   <img alt="Python" src="https://img.shields.io/badge/Python-306998?style=flat-square&amp;logo=python&amp;logoColor=white">
-  <img alt="NumPy" src="https://img.shields.io/badge/NumPy-013243?style=flat-square&amp;logo=numpy&amp;logoColor=white">
   <img alt="PyTorch" src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&amp;logo=pytorch&amp;logoColor=white">
+  <img alt="NumPy" src="https://img.shields.io/badge/NumPy-013243?style=flat-square&amp;logo=numpy&amp;logoColor=white">
   <img alt="Jupyter" src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&amp;logo=jupyter&amp;logoColor=white">
 </p>
 
-<p align="center">
-  <a href="#where-i-started">My story</a> &nbsp;·&nbsp;
-  <a href="#projects-so-far">Explore the code</a> &nbsp;·&nbsp;
-  <a href="#inside-attention">Inside attention</a> &nbsp;·&nbsp;
-  <a href="#the-road-ahead">Roadmap</a>
-</p>
+## The roadmap
 
-## Where I started
+I'm [Amir Mansour](https://github.com/amir-4). After studying data analysis, machine learning, deep learning and NLP, I wanted to understand the whole process behind a generative AI system. **How does a model learn to generate text? What does it take to turn that model into a service people can rely on?**
 
-Take a review like **«الفندق كان ممتاز»** (*The hotel was excellent*). In my first Arabic NLP project, I wanted a model to classify reviews like this as positive or negative.
+This repository follows my progress from the first Python implementation to a deployed application. Each week pairs a set of concepts with something I can build and test.
 
-Then I started wondering what would happen if I stopped at **«الفندق كان…»** (*The hotel was…*). **How would a model decide what to write next?**
+| Weeks | Focus | What I want to be able to do |
+| :---: | :--- | :--- |
+| **01–03** | [Language models](#language-models) | Build and train a small Transformer from scratch. |
+| **04–08** | [LLM applications and RAG](#llm-applications-and-rag) | Retrieve evidence, generate answers and check their accuracy. |
+| **09–11** | [Fine-tuning, inference and multimodal AI](#fine-tuning-inference-and-multimodal-ai) | Decide when to adapt a model, optimize it or use another modality. |
+| **12–16** | [Production systems and agents](#production-systems-and-agents) | Deploy a service, monitor it and give an assistant controlled access to tools. |
 
-I'm [Amir Mansour](https://github.com/amir-4). I started with data analysis, then studied machine learning, deep learning and NLP. While working with **105,698 Arabic hotel reviews**, I found identical text with opposite sentiment labels because the ratings differed. I learned to look at the examples behind the numbers.
+> **Current focus · Week 02**  
+> I've worked through tokenization, embeddings, attention and sampling. I'm now assembling a tiny Transformer decoder. Next I'll train it on text and track validation loss and perplexity.
 
-> **From five sentences to four decoder blocks.** I started by counting words. Now I'm working on [Tiny GPT](#where-i-am-now). This is where I document each step, from the notebooks where I work out an idea to the code and tests I use to check it.
+## Language models
 
-## Projects so far
+**Weeks 01–03** · How does a sequence of words become a prediction for the next token?
 
-In my [first notebook](01-language-modeling/Bigram-Text-Generator.ipynb), `AI` and `Python` were equally likely after `love`. Give the model one more word of context, `I love`, and `AI` wins with **two out of three** examples. I could check the counts by hand. My next question was whether a neural network could learn the same pattern.
-
-| Stage | What I wanted to figure out | What I built |
-| :--- | :--- | :--- |
-| **01 · Language modeling** | What changes when the model sees more context? | [N-grams and a neural bigram model](01-language-modeling/Bigram-Text-Generator.ipynb) |
-| **02 · Tokenization** | Can I turn mixed Arabic and English into IDs and recover every character? | [Byte-level BPE tokenizer](02-transformer/ByteBPE-Building-a-Tokenizer-from-Scratch/Notebook.ipynb) and [saved merge rules](02-transformer/ByteBPE-Building-a-Tokenizer-from-Scratch/tokenizer.json) |
-| **02 · Embeddings** | How can the model represent both a word and its position? | [Skip-gram embeddings](02-transformer/Embeddings%20%26%20positional_encoding/Trainable_Embeddings.ipynb), [sinusoidal positions and RoPE](02-transformer/Embeddings%20%26%20positional_encoding/Positional_Encoding_and_RoPE.ipynb) |
-| **03 · Attention** | How do I let each token use its history without seeing the future? | Multi-head attention in [NumPy](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/attention_engine/numpy_engine.py) and [PyTorch](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/attention_engine/torch_engine.py) |
-| **03 · Decoder blocks** | How do I combine attention and a feed-forward layer? | [Decoder prototype](02-transformer/Decoder%20blocks%20and%20normalization/Transformer%20Decoder%20Engine/model.py) with residual connections, RMSNorm and SwiGLU · [Architecture diagram](02-transformer/Decoder%20blocks%20and%20normalization/Decoder%20Digram.png) |
-| **04 · Text generation** | How do I pick the next token and know when to stop? | [LM head](02-transformer/Logits%2C%20Stoftmax%20%26%20Decoding/LM_Head.ipynb) and [generation loop](02-transformer/Logits%2C%20Stoftmax%20%26%20Decoding/Text%20Generation%20Engine%20From%20Scratch/generation.py) with temperature, top-k and top-p sampling |
-
-I tested the tokenizer on **«أنا بحب Generative AI 🚀»**. It took 20 token IDs to represent the sentence. Decoding them gave me the original Arabic, English, spaces and emoji back exactly.
-
-[Browse the language models](01-language-modeling) · [Browse the Transformer components](02-transformer)
-
-## Inside attention
-
-Here are two heads from my [attention experiment](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch). Each row shows where one token looks. Darker blue means a higher attention weight.
-
-<p align="center">
-  <img src="02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/Images/Attention_Head%201.png" width="48%" alt="Attention head 1. Row 8 puts most of its weight on position 7. Positions above the diagonal are masked.">
-  <img src="02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/Images/Attention_Head%204.png" width="48%" alt="Attention head 4. Row 8 puts nearly all its weight on position 7. Earlier rows give no weight to future tokens.">
-</p>
-
-**Look at the red squares.** Both heads focus on position 7 when processing position 8. Head 4 concentrates more of its weight there. The blank triangle above the diagonal shows where the causal mask blocks access to future tokens.
-
-To check for leaks, my [gradient test](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/Tests/test_gradients.py) computes a loss from just the first three outputs. The gradients for all later inputs should be zero.
+| Week | What I'm studying | Practical milestone |
+| :---: | :--- | :--- |
+| **01** | **Generative AI foundations** · Probability, sampling, model families, training, inference and hallucinations | Compare count-based and neural [bigram models](01-language-modeling/Bigram-Text-Generator.ipynb). |
+| **02** | **Transformer internals** · Byte-pair encoding, embeddings, position, causal attention, normalization, logits and decoding | Assemble a small decoder and check that earlier tokens can't see future ones. |
+| **03** | **Language model training** · Data cleaning, next-token prediction, cross-entropy, gradients and validation | Train Tiny GPT and compare validation loss and generated samples across checkpoints. |
 
 <details>
-<summary><strong>Compare the implementations and see the timings</strong></summary>
+<summary><strong>Explore the notebooks, implementations and tests</strong></summary>
 
-I [copy the same weights](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/Tests/test_equivalence.py) into both engines and compare the outputs with and without padding, causal masking and rotary positions. I also check my PyTorch implementation against PyTorch's built-in scaled dot-product attention (SDPA).
+Follow a piece of text through the model, one component at a time.
 
-| Input length | Manual attention | PyTorch SDPA |
-| ---: | ---: | ---: |
-| 64 tokens | 0.858 ms | 0.591 ms |
-| 1,024 tokens | 2.696 ms | 0.879 ms |
-
-These are median times from one run with a batch of one, eight heads and a model width of 256. I used five warm-up calls and timed 20 calls per setting. At 1,024 tokens the manual version took about three times as long on this setup.
-
-[Benchmark script](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/experiments/benchmark.py) · [All five sequence lengths](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/attention_benchmark.csv)
+1. **Text to tokens** · [Byte-level BPE tokenizer](02-transformer/ByteBPE-Building-a-Tokenizer-from-Scratch/Notebook.ipynb)
+2. **Tokens to vectors** · [Trainable embeddings](02-transformer/Embeddings%20%26%20positional_encoding/Trainable_Embeddings.ipynb) and [positional encoding and RoPE](02-transformer/Embeddings%20%26%20positional_encoding/Positional_Encoding_and_RoPE.ipynb)
+3. **Attention** · [NumPy implementation](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/attention_engine/numpy_engine.py), [PyTorch implementation](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/attention_engine/torch_engine.py) and [equivalence tests](02-transformer/Self-attention%20and%20causal%20mask/Attention%20Engine%20From%20Scratch/Tests/test_equivalence.py)
+4. **Decoder blocks** · [Architecture diagram](02-transformer/Decoder%20blocks%20and%20normalization/Decoder%20Digram.png) and [decoder prototype](02-transformer/Decoder%20blocks%20and%20normalization/Transformer%20Decoder%20Engine/model.py)
+5. **Next-token selection** · [Language model head](02-transformer/Logits%2C%20Stoftmax%20%26%20Decoding/LM_Head.ipynb), [generation loop](02-transformer/Logits%2C%20Stoftmax%20%26%20Decoding/Text%20Generation%20Engine%20From%20Scratch/generation.py) and [sampling tests](02-transformer/Logits%2C%20Stoftmax%20%26%20Decoding/Text%20Generation%20Engine%20From%20Scratch/test_generation.py)
 
 </details>
 
-## From scores to sentences
+## LLM applications and RAG
 
-What happens when one prompt finishes before the other? I wrote a [test with fixed predictions](02-transformer/Logits%2C%20Stoftmax%20%26%20Decoding/Text%20Generation%20Engine%20From%20Scratch/test_generation.py) so I could work out the expected result on paper.
+**Weeks 04–08** · When an answer is wrong, did the system retrieve the wrong evidence or misread the right evidence?
 
-| Prompt | Step 1 | Step 2 | Step 3 |
-| :--- | :--- | :--- | :--- |
-| I drink | water | `<EOS>` | `<PAD>` |
-| I study | machine | learning | `<EOS>` |
+| Week | What I'm studying | Practical milestone |
+| :---: | :--- | :--- |
+| **04** | **LLM applications** · Local and hosted models, APIs, prompting, structured outputs and validation | Build a review summarizer that returns a consistent format. |
+| **05** | **Semantic search** · Embeddings, vector indexes, metadata filters and retrieval metrics | Build Arabic semantic search and measure which relevant results appear near the top. |
+| **06** | **Retrieval-augmented generation (RAG)** · Ingestion, chunking, retrieval, citations and source quality | Build a document Q&A system that cites its sources and says when evidence is missing. |
+| **07** | **Advanced RAG** · Query rewriting, hybrid search, reranking and context selection | Compare the new pipeline with a baseline on the same questions. |
+| **08** | **Evaluation and safety** · Factuality, human and model grading, privacy and prompt injection | Build a regression suite that catches failures when the system changes. |
 
-The first sequence ends a step early. On the last call, the model only processes the second sequence. The padding token keeps the returned rows the same length.
+## Fine-tuning, inference and multimodal AI
 
-<details>
-<summary><strong>Run the generation tests</strong></summary>
+**Weeks 09–11** · How do I choose a model for the task, the input and the compute budget?
 
-With Python and PyTorch installed, run these commands from the repository root.
+| Week | What I'm studying | Practical milestone |
+| :---: | :--- | :--- |
+| **09** | **Fine-tuning** · Instruction data, supervised fine-tuning, LoRA, QLoRA and preference alignment | Compare a small model before and after tuning on held-out examples. |
+| **10** | **Inference optimization** · Quantization, KV caching, batching and model routing | Benchmark local and hosted inference on latency, throughput and cost. |
+| **11** | **Multimodal generation** · Vision-language models, VAEs, GANs, diffusion and audio | Build a multimodal prototype and evaluate how well it handles each input type. |
 
-```sh
-cd "02-transformer/Logits, Stoftmax & Decoding/Text Generation Engine From Scratch"
-python -m unittest -v test_generation
-```
+## Production systems and agents
 
-The tests use a small deterministic model and require no downloaded weights. They also cover context limits, sampling with a fixed seed and invalid inputs.
+**Weeks 12–16** · What happens when a service gets busy, a tool fails or an answer needs human approval?
 
-</details>
+| Week | What I'm studying | Practical milestone |
+| :---: | :--- | :--- |
+| **12** | **Software engineering** · FastAPI, typed schemas, testing, Docker and retries | Package an LLM service with a tested API. |
+| **13** | **LLMOps** · CI/CD, tracing, caching, access control, monitoring and rollback | Deploy the service, load-test it and investigate slow requests. |
+| **14** | **Agentic AI** · Workflows, tool calling, memory, permissions and recovery | Build an assistant with clear tool limits and approval steps. |
+| **15** | **Capstone development** · Requirements, Arabic data, retrieval, generation and evaluation | Release a beta of an Arabic customer review analysis system with evidence for its findings. |
+| **16** | **System design and portfolio** · Failure analysis, cost, latency and architecture decisions | Document the trade-offs, publish a demo and present the results. |
 
-### Where I am now
+## How I study
 
-I'm testing a separate prototype called **Tiny GPT**. During generation, I need the next token. Why compute vocabulary scores for every position when I only use the last one?
+My plan leaves **six days each week for study and one for rest or review**. I start with a question, build the smallest example I can check, then change one thing and measure the effect. I keep the notebooks, code, tests and results together so I can revisit the decisions behind each implementation.
 
-On this **5.31M-parameter** model, scoring only the last position brought median forward time from **104.0 ms to 67.4 ms** in one CPU benchmark. I timed 20 calls per version with one CPU thread and two 256-token inputs. I used random weights and synthetic token IDs. Training and evaluation on real text are still ahead.
-
-## The road ahead
-
-To picture where this could lead, go back to those Arabic reviews. If someone asks **«الناس كانت بتشتكي من إيه في الفندق ده؟»** (*What were guests complaining about at this hotel?*), could I answer in Arabic and point to the reviews behind each claim?
-
-Here are the remaining stages of my roadmap, with one possible experiment for each.
-
-| Stage | Topic | What I want to try |
-| :--- | :--- | :--- |
-| **05** | Prompt engineering and LLM APIs | Extract complaints and supporting quotes as structured data. |
-| **06** | Vector databases and semantic search | Find reviews that describe the same problem in different words. |
-| **07** | Retrieval-augmented generation | Answer questions using retrieved reviews and cite the evidence. |
-| **08** | Evaluation and guardrails | Check each citation and test what happens when evidence is missing. |
-| **09** | Fine-tuning and model adaptation | Compare a LoRA adapter with a prompted baseline on Arabic examples. |
-| **10** | Inference and optimization | Measure how caching and quantization affect latency and memory. |
-| **11** | Diffusion and multimodal AI | Explore image denoising, then compare image and text representations. |
-| **12** | Deployment and LLMOps | Serve a model through an API and monitor errors, cost and latency. |
-| **13** | Agentic AI | Give an assistant search tools and test when it chooses to use them. |
-| **14** | AI system design | Design for privacy, reliability and growth as the collection expands. |
-
-I'll keep the notebooks, experiments and tests here and link larger standalone projects as I publish them.
+[Browse language modeling](01-language-modeling) · [Browse Transformer components](02-transformer)
 
 <details>
 <summary><strong>Courses, papers and documentation I use</strong></summary>
@@ -141,5 +107,5 @@ I'll keep the notebooks, experiments and tests here and link larger standalone p
 <p align="center">
   <a href="https://github.com/amir-4">Amir Mansour</a> &nbsp;·&nbsp;
   <a href="https://github.com/amir-4/generative-ai-from-scratch/issues">Questions and feedback</a> &nbsp;·&nbsp;
-  <a href="#where-i-started">Back to the story</a>
+  <a href="#the-roadmap">Back to the roadmap</a>
 </p>

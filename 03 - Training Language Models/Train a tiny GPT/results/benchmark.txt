@@ -1,0 +1,11 @@
+2.16.0+cpu cpu FP32, one CPU thread torch.Size([2, 256])
+embedding unique parameters: 2162688
+blocks unique parameters: 3149824
+final_norm unique parameters: 512
+lm_head unique parameters: 0
+Total: 5313024
+Parameter bytes: 21252096
+Buffer bytes: 262144
+Max difference: 4.76837158203125e-07
+last_token_only False runs 20 median ms 104.016 logits bytes 16777216
+last_token_only True runs 20 median ms 67.446 logits bytes 65536

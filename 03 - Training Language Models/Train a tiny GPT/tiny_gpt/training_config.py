@@ -27,6 +27,9 @@ class TrainingConfig:
     # Reproducibility
     seed: int = 42
 
+    # Mixed Precision settings
+    precision: str = "fp32"
+
     def __post_init__(self):
 
         integer_settings = (self.epochs, self.micro_batch_size, self.accumulation_steps)
@@ -81,6 +84,10 @@ class TrainingConfig:
 
         if type(self.seed) is not int:
             raise TypeError("seed must be an integer")
+
+        if self.precision not in ("fp32", "bf16"):
+
+            raise ValueError("precision must be fp32 or bf16")
 
     @property
     def effective_batch_size(self):

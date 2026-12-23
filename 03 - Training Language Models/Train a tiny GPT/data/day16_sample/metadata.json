@@ -1,0 +1,14 @@
+{
+  "vocab_size": 7340,
+  "dtype": "<u2",
+  "train_tokens": 372395,
+  "val_tokens": 42093,
+  "train_characters": 1534428,
+  "val_characters": 170492,
+  "context_size": 256,
+  "validation_fraction_requested": 0.1,
+  "split_method": "contiguous characters before fitting tokenizer",
+  "eos_id": 2,
+  "pad_id": 0,
+  "unk_id": 1
+}

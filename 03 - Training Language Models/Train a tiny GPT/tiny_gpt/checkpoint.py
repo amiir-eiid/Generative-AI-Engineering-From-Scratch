@@ -1,10 +1,12 @@
-"""Epoch-boundary checkpoints for a single-device FP32 Trainer."""
+"""Epoch-boundary checkpoints for a single-device Trainer (FP32 or BF16)."""
 import os
 import tempfile
 from pathlib import Path
 from dataclasses import asdict
 import torch
 from .trainer import Trainer
+from .early_stopping import EarlyStopping
+from .metrics import validate_history
 
 
 def capture_rng_state(device: torch.device, loader_generator: torch.Generator) -> dict:
@@ -24,7 +26,9 @@ def restore_rng_state(state: dict, device: torch.device,
 
 
 def save_checkpoint(path: str | Path, trainer: Trainer,
-                    loader_generator: torch.Generator, data_signature: dict) -> None:
+                    loader_generator: torch.Generator, data_signature: dict,
+                    *, early_stopping: EarlyStopping | None = None,
+                    history: list | None = None) -> None:
     # This format does not save partially accumulated gradients.
     if any(p.grad is not None for p in trainer.model.parameters()):
         raise ValueError("Save only after gradients have been cleared")
@@ -44,6 +48,13 @@ def save_checkpoint(path: str | Path, trainer: Trainer,
         "data_signature": data_signature,
         "rng_state": capture_rng_state(device, loader_generator),
     }
+    if early_stopping is not None:
+        if early_stopping.last_epoch != trainer.completed_epochs:
+            raise ValueError("Early stopping state does not match completed epoch")
+        checkpoint["early_stopping"] = early_stopping.state_dict()
+    if history is not None:
+        validate_history(history, trainer.completed_epochs)
+        checkpoint["metrics_history"] = history
     temporary_path = None
     try:
         with tempfile.NamedTemporaryFile(dir=path.parent, suffix=".tmp",
@@ -57,7 +68,9 @@ def save_checkpoint(path: str | Path, trainer: Trainer,
 
 
 def load_checkpoint(path: str | Path, trainer: Trainer,
-                    loader_generator: torch.Generator, data_signature: dict) -> None:
+                    loader_generator: torch.Generator, data_signature: dict,
+                    *, early_stopping: EarlyStopping | None = None,
+                    history: list | None = None) -> None:
     device = torch.device(trainer.device)
     checkpoint = torch.load(path, map_location="cpu", weights_only=True)
     checks = {
@@ -76,6 +89,22 @@ def load_checkpoint(path: str | Path, trainer: Trainer,
             or type(epoch) is not int or not 0 <= epoch <= trainer.config.epochs):
         raise ValueError("Invalid checkpoint progress")
 
+    if early_stopping is not None:
+        if "early_stopping" not in checkpoint:
+            raise ValueError("Checkpoint lacks early stopping state; start a new run")
+        if checkpoint["early_stopping"]["last_epoch"] != epoch:
+            raise ValueError("Early stopping state does not match completed epoch")
+        early_stopping.load_state_dict(checkpoint["early_stopping"])
+
+    if history is not None:
+        if "metrics_history" not in checkpoint:
+            raise ValueError("Checkpoint lacks metrics history; start a new run")
+        saved_history = checkpoint["metrics_history"]
+        validate_history(saved_history, epoch)
+        if saved_history and saved_history[-1]["global_step"] != step:
+            raise ValueError("Metrics history does not match optimizer progress")
+        history[:] = saved_history
+
     trainer.model.load_state_dict(checkpoint["model_state_dict"])
     trainer.optimizer.load_state_dict(checkpoint["optimizer_state_dict"])
     trainer.global_step = step
@@ -83,3 +112,30 @@ def load_checkpoint(path: str | Path, trainer: Trainer,
     trainer.optimizer.zero_grad(set_to_none=True)
     restore_rng_state(checkpoint["rng_state"], device, loader_generator)
     trainer.model.train()
+
+
+
+def verify_best_checkpoint(path: str | Path, trainer: Trainer,
+                           data_signature: dict,
+                           early_stopping: EarlyStopping) -> None:
+    """Refuse to resume if the separately saved best checkpoint is inconsistent."""
+    checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    expected = {
+        "format_version": 1,
+        "model_config": asdict(trainer.model.config),
+        "training_config": asdict(trainer.config),
+        "data_signature": data_signature,
+        "device_type": torch.device(trainer.device).type,
+        "total_steps": trainer.schedule.total_steps,
+        "completed_epochs": early_stopping.best_epoch,
+    }
+    for key, value in expected.items():
+        if checkpoint.get(key) != value:
+            raise ValueError(f"Best checkpoint mismatch: {key}")
+    best_state = EarlyStopping(early_stopping.patience)
+    best_state.load_state_dict(checkpoint["early_stopping"])
+    if (best_state.best_epoch != early_stopping.best_epoch
+            or best_state.last_epoch != early_stopping.best_epoch
+            or best_state.best_val_loss != early_stopping.best_val_loss
+            or best_state.bad_epochs != 0):
+        raise ValueError("Best checkpoint does not match latest early stopping state")

@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "amir-tiny-gpt"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["torch>=2.1"]
+dependencies = ["torch>=2.1" , "tokenizers==0.23.2"]
 description = "A small decoder-only Transformer with tested causal attention and sampling"
 
 [tool.setuptools]

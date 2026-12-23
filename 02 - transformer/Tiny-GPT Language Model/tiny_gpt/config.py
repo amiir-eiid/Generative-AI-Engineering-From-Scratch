@@ -1,19 +1,21 @@
 from dataclasses import dataclass
 
 # Build Our Model Configration
-@dataclass(frozen= True) # to save our Settings
-class GPTConfig :
+@dataclass(frozen=True)  # to save our Settings
+class GPTConfig:
 
-    vocab_size = 8192
-    context_size = 256
-    d_model = 256
-    n_heads = 4 
-    n_layers = 4
-    d_ff = 1024   #(d_model * n_heads)  
-    dropout = 0.1
-    bias : bool = False
+    vocab_size: int = 8192
+    context_size: int = 256
+    d_model: int = 256
+
+    n_heads: int = 4
+    n_layers: int = 4
+    d_ff: int = 1024   #(d_model * n_heads) 
+
+    dropout: float = 0.1
+    bias: bool = False
     weight_tying: bool = True
-    layer_norm_eps = 1e-5
+    layer_norm_eps: float = 1e-5
 
 
 

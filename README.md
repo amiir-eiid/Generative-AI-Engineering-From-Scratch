@@ -13,6 +13,13 @@
   <img alt="Jupyter" src="https://img.shields.io/badge/Jupyter-F37626?style=flat-square&amp;logo=jupyter&amp;logoColor=white">
 </p>
 
+## Project guides
+
+- [01 - language-modeling](01%20-%20language-modeling/) Compare count-based and neural bigrams.
+- [02 - transformer](02%20-%20transformer/) Build a tokenizer, attention layers, decoding and Tiny GPT.
+- [03 - Training Language Models](03%20-%20Training%20Language%20Models/) Prepare data, train a decoder and interpret validation loss.
+- [04 - LLM API Fundamentals](04%20-%20LLM%20API%20Fundamentals/) Evaluate prompt strategies and validate structured Arabic review analysis.
+
 ## The roadmap
 
 I'm [Amir Eid](https://github.com/amir-4). After studying data analysis, machine learning, deep learning and NLP, I wanted to understand the whole process behind a generative AI system. **How does a model learn to generate text? What does it take to turn that model into a service people can rely on?**

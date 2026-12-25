@@ -1,0 +1,19 @@
+﻿prediction,raw_output,valid,latency,model,input_tokens,output_tokens,total_tokens,strategy,review,expected,correct
+Positive,Positive,True,4.226408500000161,nvidia/nemotron-3.5-lightning:free,74,237,311,zero_shot,الاستقبال كان محترم والمكان مريح,Positive,True
+Negative,Negative,True,4.525900499999807,nvidia/nemotron-3.5-lightning:free,71,328,399,zero_shot,مفيش أي اهتمام بالنظافة,Negative,True
+Positive,Positive,True,3.5876706999997623,nvidia/nemotron-3.5-lightning:free,72,216,288,zero_shot,التجربة كانت أفضل من توقعاتي,Positive,True
+Negative,Negative,True,5.840952700000344,nvidia/nemotron-3.5-lightning:free,72,233,305,zero_shot,الأسعار غالية والخدمة ضعيفة,Negative,True
+Positive,Positive,True,4.9396342,nvidia/nemotron-3.5-lightning:free,72,332,404,zero_shot,رغم صغر الغرفة استمتعت بالإقامة,Positive,True
+Negative,Negative,True,7.7813285000002,nvidia/nemotron-3.5-lightning:free,73,412,485,zero_shot,يا سلام على الخدمة ساعتين عشان حد يرد,Negative,True
+Positive,Positive,True,8.741315799999938,nvidia/nemotron-3.5-lightning:free,97,236,333,one_shot,الاستقبال كان محترم والمكان مريح,Positive,True
+Negative,Negative,True,3.3512268999998014,nvidia/nemotron-3.5-lightning:free,94,205,299,one_shot,مفيش أي اهتمام بالنظافة,Negative,True
+Positive,Positive,True,9.40882670000019,nvidia/nemotron-3.5-lightning:free,95,184,279,one_shot,التجربة كانت أفضل من توقعاتي,Positive,True
+Negative,Negative,True,3.015966699999808,nvidia/nemotron-3.5-lightning:free,95,221,316,one_shot,الأسعار غالية والخدمة ضعيفة,Negative,True
+Positive,Positive,True,8.954407600000195,nvidia/nemotron-3.5-lightning:free,95,240,335,one_shot,رغم صغر الغرفة استمتعت بالإقامة,Positive,True
+Negative,Negative,True,3.950967000000219,nvidia/nemotron-3.5-lightning:free,96,274,370,one_shot,يا سلام على الخدمة ساعتين عشان حد يرد,Negative,True
+Positive,Positive,True,2.3672387999999955,nvidia/nemotron-3.5-lightning:free,164,197,361,few_shot,الاستقبال كان محترم والمكان مريح,Positive,True
+Negative,Negative,True,9.49173329999985,nvidia/nemotron-3.5-lightning:free,161,139,300,few_shot,مفيش أي اهتمام بالنظافة,Negative,True
+Positive,Positive,True,4.3536965000002965,nvidia/nemotron-3.5-lightning:free,162,169,331,few_shot,التجربة كانت أفضل من توقعاتي,Positive,True
+Negative,Negative,True,3.352288899999621,nvidia/nemotron-3.5-lightning:free,162,167,329,few_shot,الأسعار غالية والخدمة ضعيفة,Negative,True
+Positive,Positive,True,13.397815099999661,nvidia/nemotron-3.5-lightning:free,162,321,483,few_shot,رغم صغر الغرفة استمتعت بالإقامة,Positive,True
+Negative,Negative,True,10.324897299999975,nvidia/nemotron-3.5-lightning:free,163,190,353,few_shot,يا سلام على الخدمة ساعتين عشان حد يرد,Negative,True

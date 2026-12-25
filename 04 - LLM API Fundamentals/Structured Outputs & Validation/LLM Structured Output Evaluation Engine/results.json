@@ -1,0 +1,208 @@
+[
+    {
+        "mode": "prompt",
+        "review": "الفندق نظيف والخدمة ممتازة.",
+        "expected": "Positive",
+        "prediction": "Positive",
+        "analysis": {
+            "sentiment": "Positive",
+            "summary": "الفندق نظيف والخدمة ممتازة.",
+            "positive_aspects": [
+                "نظافة الفندق",
+                "الخدمة الممتازة"
+            ],
+            "complaints": []
+        },
+        "json_valid": true,
+        "schema_valid": true,
+        "correct": true,
+        "latency": 4.771670399999948,
+        "input_tokens": 269,
+        "output_tokens": 423,
+        "total_tokens": 692,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "status": "success",
+        "error": null
+    },
+    {
+        "mode": "structured",
+        "review": "الفندق نظيف والخدمة ممتازة.",
+        "expected": "Positive",
+        "prediction": "Positive",
+        "analysis": {
+            "sentiment": "Positive",
+            "summary": "الفندق نظيف والخدمة ممتازة.",
+            "positive_aspects": [
+                "نظافة الفندق",
+                "الخدمة الممتازة"
+            ],
+            "complaints": []
+        },
+        "json_valid": true,
+        "schema_valid": true,
+        "correct": true,
+        "latency": 7.309252600000036,
+        "input_tokens": 269,
+        "output_tokens": 638,
+        "total_tokens": 907,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "status": "success",
+        "error": null
+    },
+    {
+        "mode": "prompt",
+        "review": "الغرفة متسخة والتكييف لا يعمل.",
+        "expected": "Negative",
+        "prediction": "Negative",
+        "analysis": {
+            "sentiment": "Negative",
+            "summary": "الغرفة متسخة والتكييف لا يعمل.",
+            "positive_aspects": [],
+            "complaints": [
+                "الغرفة متسخة",
+                "التكييف لا يعمل"
+            ]
+        },
+        "json_valid": true,
+        "schema_valid": true,
+        "correct": true,
+        "latency": 5.1700241999999434,
+        "input_tokens": 270,
+        "output_tokens": 448,
+        "total_tokens": 718,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "status": "success",
+        "error": null
+    },
+    {
+        "mode": "structured",
+        "review": "الغرفة متسخة والتكييف لا يعمل.",
+        "expected": "Negative",
+        "prediction": "Negative",
+        "analysis": {
+            "sentiment": "Negative",
+            "summary": "الغرفة متسخة والتكييف لا يعمل.",
+            "positive_aspects": [],
+            "complaints": [
+                "الغرفة متسخة",
+                "التكييف لا يعمل"
+            ]
+        },
+        "json_valid": true,
+        "schema_valid": true,
+        "correct": true,
+        "latency": 3.936603200000036,
+        "input_tokens": 270,
+        "output_tokens": 415,
+        "total_tokens": 685,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "status": "success",
+        "error": null
+    },
+    {
+        "mode": "prompt",
+        "review": "الإنترنت ضعيف لكن التجربة عمومًا كانت ممتازة.",
+        "expected": "Positive",
+        "prediction": "Positive",
+        "analysis": {
+            "sentiment": "Positive",
+            "summary": "الإنترنت ضعيف لكن التجربة بشكل عام كانت ممتازة.",
+            "positive_aspects": [
+                "تجربة ممتازة بشكل عام"
+            ],
+            "complaints": [
+                "الإنترنت ضعيف"
+            ]
+        },
+        "json_valid": true,
+        "schema_valid": true,
+        "correct": true,
+        "latency": 8.40576749999991,
+        "input_tokens": 273,
+        "output_tokens": 649,
+        "total_tokens": 922,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "status": "success",
+        "error": null
+    },
+    {
+        "mode": "structured",
+        "review": "الإنترنت ضعيف لكن التجربة عمومًا كانت ممتازة.",
+        "expected": "Positive",
+        "prediction": "Positive",
+        "analysis": {
+            "sentiment": "Positive",
+            "summary": "الإنترنت ضعيف، لكن التجربة الإجمالية كانت ممتازة.",
+            "positive_aspects": [
+                "تجربة ممتازة"
+            ],
+            "complaints": [
+                "ضعف الإنترنت"
+            ]
+        },
+        "json_valid": true,
+        "schema_valid": true,
+        "correct": true,
+        "latency": 5.430745200000047,
+        "input_tokens": 273,
+        "output_tokens": 565,
+        "total_tokens": 838,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "status": "success",
+        "error": null
+    },
+    {
+        "mode": "prompt",
+        "review": "المكان جميل لكن الخدمة سيئة والتجربة محبطة.",
+        "expected": "Negative",
+        "prediction": "Negative",
+        "analysis": {
+            "sentiment": "Negative",
+            "summary": "وصف العميل المكان بأنه جميل، لكنه انتقد الخدمة السيئة ووصف التجربة بالمحبطة.",
+            "positive_aspects": [
+                "المكان جميل"
+            ],
+            "complaints": [
+                "الخدمة سيئة",
+                "التجربة محبطة"
+            ]
+        },
+        "json_valid": true,
+        "schema_valid": true,
+        "correct": true,
+        "latency": 6.079499299999952,
+        "input_tokens": 273,
+        "output_tokens": 595,
+        "total_tokens": 868,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "status": "success",
+        "error": null
+    },
+    {
+        "mode": "structured",
+        "review": "المكان جميل لكن الخدمة سيئة والتجربة محبطة.",
+        "expected": "Negative",
+        "prediction": "Negative",
+        "analysis": {
+            "sentiment": "Negative",
+            "summary": "أعجب النزلاء بالمكان، لكنهم اشتكوا من سوء الخدمة ووصفوا التجربة بالمحبطة.",
+            "positive_aspects": [
+                "المكان جميل"
+            ],
+            "complaints": [
+                "الخدمة سيئة",
+                "التجربة محبطة"
+            ]
+        },
+        "json_valid": true,
+        "schema_valid": true,
+        "correct": true,
+        "latency": 7.319903700000168,
+        "input_tokens": 273,
+        "output_tokens": 691,
+        "total_tokens": 964,
+        "model": "nvidia/nemotron-3.5-super-vl:free",
+        "status": "success",
+        "error": null
+    }
+]
